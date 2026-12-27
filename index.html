@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wonka Tuner v0.01 — Street &amp; VDC 6.0 Setup Hub</title>
+  <title>Wonka Tuner v0.02 — Street &amp; VDC 6.0 Setup Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -193,6 +193,61 @@
     body.theme-midnight .border-neon-border {
       border-color: #1e293b;
     }
+
+    /* ZERO (Red, Grey & Black) Theme */
+    body.theme-zero {
+      background-color: #070708;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(239, 68, 68, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(156, 163, 175, 0.10), transparent 36%),
+        linear-gradient(180deg, rgba(7, 7, 8, 0.97), rgba(7, 7, 8, 1));
+      color: #e5e7eb;
+    }
+    body.theme-zero header {
+      background: rgba(7, 7, 8, 0.95);
+      border-color: #2c2d31;
+    }
+    body.theme-zero .neon-card,
+    body.theme-zero .glass-nav {
+      background: rgba(18, 19, 22, 0.94);
+      border-color: #32343a;
+    }
+    body.theme-zero .setup-panel:hover {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+    body.theme-zero .text-neon-cyan {
+      color: #ef4444;
+    }
+    body.theme-zero .text-neon-pink {
+      color: #9ca3af;
+    }
+    body.theme-zero .bg-neon-cyan {
+      background-color: #dc2626;
+    }
+    body.theme-zero .bg-neon-pink {
+      background-color: #4b5563;
+    }
+    body.theme-zero .border-neon-border {
+      border-color: #32343a;
+    }
+    body.theme-zero .filter-pill.active {
+      background: rgba(239, 68, 68, 0.18);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    body.theme-zero input[type="range"] {
+      background: #27282c;
+    }
+    body.theme-zero input[type="range"]::-webkit-slider-thumb {
+      background: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+    }
+    body.theme-zero .neon-glow-cyan {
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+    }
+    body.theme-zero .neon-glow-pink {
+      box-shadow: 0 0 16px rgba(156, 163, 175, 0.22);
+    }
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased selection:bg-neon-pink/30 selection:text-white">
@@ -210,7 +265,7 @@
         <div>
           <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white flex items-center gap-2">
             WONKA TUNER
-            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-neon-cyan/15 border border-neon-cyan/40 text-neon-cyan">v0.01</span>
+            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-neon-cyan/15 border border-neon-cyan/40 text-neon-cyan">v0.02</span>
           </h1>
           <p class="font-mono text-[10px] text-zinc-400">Street Cars • VDC 6.0 Pro Pack • Moza R9 FFB</p>
         </div>
@@ -243,6 +298,7 @@
           class="bg-neon-panel border border-neon-border focus:border-neon-cyan rounded-xl px-2.5 py-2 font-mono text-[11px] font-bold uppercase text-white outline-none cursor-pointer transition">
           <option value="neon">Theme: Neon</option>
           <option value="blackcat">Theme: Black Cat</option>
+          <option value="zero">Theme: ZERO</option>
           <option value="midnight">Theme: Midnight</option>
         </select>
       </div>
@@ -543,6 +599,37 @@
               <span id="out-brake-bias" class="text-neon-cyan font-bold">62%</span>
             </div>
           </div>
+
+          <!-- Gear Sets & Final Drive Guide -->
+          <div class="pt-3 border-t border-neon-border flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-neon-cyan">/// Gear Set Suggestions &amp; Feel</span>
+              <span class="font-mono text-[9px] text-zinc-400">Final Drive &amp; Ratios</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[10px] leading-snug">
+              <div class="bg-black/50 border border-neon-border rounded-xl p-2.5 flex flex-col gap-1">
+                <div class="font-mono font-bold text-neon-pink uppercase">Short (4.10 – 4.60)</div>
+                <p class="text-zinc-300"><strong class="text-white">Best for:</strong> &lt;300 HP street cars, tight touge, or 2nd-gear tracks.</p>
+                <p class="text-zinc-400"><strong class="text-zinc-200">Feel:</strong> Snappy wheelspin, instant clutch-kicks, faster acceleration—but hits limiter sooner.</p>
+              </div>
+              <div class="bg-black/50 border border-neon-cyan/40 rounded-xl p-2.5 flex flex-col gap-1">
+                <div class="font-mono font-bold text-neon-cyan uppercase">Balanced (3.60 – 3.90)</div>
+                <p class="text-zinc-300"><strong class="text-white">Best for:</strong> 300–450 HP street cars &amp; mixed-speed drift parks.</p>
+                <p class="text-zinc-400"><strong class="text-zinc-200">Feel:</strong> Clean 2nd/3rd gear overlap, smooth RPM hold, forgiving throttle modulation.</p>
+              </div>
+              <div class="bg-black/50 border border-neon-border rounded-xl p-2.5 flex flex-col gap-1">
+                <div class="font-mono font-bold text-neon-gold uppercase">Long (3.10 – 3.55)</div>
+                <p class="text-zinc-300"><strong class="text-white">Best for:</strong> High-torque V8s, 600+ HP Pro cars &amp; fast sweepers.</p>
+                <p class="text-zinc-400"><strong class="text-zinc-200">Feel:</strong> Less shifting mid-drift, higher wheel speed, calmer rear bite—bogs if underpowered.</p>
+              </div>
+            </div>
+            <div class="bg-black/40 border border-neon-border rounded-xl p-2.5 text-[10px] text-zinc-300 leading-relaxed">
+              <strong class="text-white font-mono">What Changing Individual Gears Does:</strong><br />
+              • <strong class="text-neon-cyan">Closer 2nd → 3rd gap:</strong> Keeps RPMs in boost when upshifting mid-slide so the car never bogs.<br />
+              • <strong class="text-neon-pink">Wider 2nd → 3rd gap:</strong> Better if you want a big speed jump, but requires a clutch kick to keep spinning.<br />
+              • <strong class="text-neon-gold">Higher Final Drive number:</strong> Makes <em>every</em> gear feel shorter &amp; punchier. Lower number stretches them out.
+            </div>
+          </div>
         </section>
 
         <!-- 5. DAMPERS PANEL (FULL WIDTH) -->
@@ -579,6 +666,71 @@
               <div class="h-1.5 rounded-full bg-neon-border overflow-hidden"><div id="bar-dr-freb" class="h-full bg-neon-pink/80 transition-all" style="width:59%"></div></div>
             </div>
           </div>
+        </section>
+
+        <!-- 5B. STREET CAR DIAL-IN & TUNING GUIDE (FULL WIDTH, STREET MODE ONLY) -->
+        <section id="panel-street-guide" data-section="street-guide" class="setup-panel neon-card rounded-2xl p-5 md:col-span-2 flex flex-col gap-4 border-neon-pink/35">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neon-border pb-2.5">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2">
+              <span class="text-neon-pink">///</span> Street Car Dial-In &amp; Setup Troubleshooter
+            </h3>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neon-pink/15 border border-neon-pink/40 text-neon-pink font-bold uppercase">
+              200–450 HP • CG Streets
+            </span>
+          </div>
+
+          <!-- Quick Street Tuning Rules -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px]">
+            <div class="bg-black/50 border border-neon-border rounded-xl p-3.5 flex flex-col gap-1">
+              <div class="font-mono text-[10px] font-bold uppercase text-neon-cyan">Tire Pressure by HP</div>
+              <p class="text-zinc-300 leading-snug"><strong class="text-white">&lt;300 HP:</strong> Run <span class="font-mono text-neon-pink">38–45 psi</span> rear so the tires spin up cleanly without bogging.</p>
+              <p class="text-zinc-300 leading-snug"><strong class="text-white">300+ HP:</strong> Drop rear to <span class="font-mono text-neon-cyan">22–28 psi</span> for forward drive and wider slip angle.</p>
+            </div>
+            <div class="bg-black/50 border border-neon-border rounded-xl p-3.5 flex flex-col gap-1">
+              <div class="font-mono text-[10px] font-bold uppercase text-neon-pink">Angle &amp; Self-Steer</div>
+              <p class="text-zinc-300 leading-snug">Aim for <span class="font-mono text-white">-3.5° to -5.0°</span> Front Camber and <span class="font-mono text-white">-0.10° to -0.20°</span> Front Toe-Out so the leading wheel stays flat at full lock and returns predictably.</p>
+            </div>
+            <div class="bg-black/50 border border-neon-border rounded-xl p-3.5 flex flex-col gap-1">
+              <div class="font-mono text-[10px] font-bold uppercase text-neon-gold">Diff Lock &amp; Transitions</div>
+              <p class="text-zinc-300 leading-snug">Use <span class="font-mono text-white">100%</span> Power lock for consistent slides. Keep Coast lock around <span class="font-mono text-white">45–60%</span> for easier left-foot braking &amp; straightening, or raise to <span class="font-mono text-white">80%+</span> for 2-way feel.</p>
+            </div>
+          </div>
+
+          <!-- Interactive Street Symptom Matrix -->
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">Pick What Feels Wrong to Highlight &amp; Dial In:</span>
+              <button type="button" onclick="clearDiagnosis()" class="font-mono text-[10px] text-zinc-400 hover:text-neon-cyan transition">Clear Highlights</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <button type="button" onclick="diagnose('sluggish')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-cyan/10 border border-neon-border hover:border-neon-cyan/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-cyan">Sluggish Transitions</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Car feels lazy switching left-to-right or hangs before rotating.</span>
+              </button>
+              <button type="button" onclick="diagnose('snap')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-pink/10 border border-neon-border hover:border-neon-pink/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-pink">Snaps / Spins on Transition</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Rear violently whips around right after catching the switch.</span>
+              </button>
+              <button type="button" onclick="diagnose('understeer')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-cyan/10 border border-neon-border hover:border-neon-cyan/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-cyan">Front Washes Out / Pushes</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Nose drifts wide toward the outside barrier mid-corner.</span>
+              </button>
+              <button type="button" onclick="diagnose('bog')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-gold/10 border border-neon-border hover:border-neon-gold/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-gold">Bogs / Straightens Mid-Drift</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Tires grip up unexpectedly and kill wheelspin on throttle.</span>
+              </button>
+              <button type="button" onclick="diagnose('hop')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-pink/10 border border-neon-border hover:border-neon-pink/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-pink">Bounces / Hops on Curbs</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Rear chatters or skips sideways over bumps and rumble strips.</span>
+              </button>
+              <button type="button" onclick="diagnose('onewheel')" class="text-left p-3 rounded-xl bg-black/50 hover:bg-neon-cyan/10 border border-neon-border hover:border-neon-cyan/50 transition flex flex-col gap-1">
+                <span class="font-mono text-[11px] font-bold text-neon-cyan">One-Wheel Peel / Unsteady</span>
+                <span class="text-[10px] text-zinc-400 leading-snug">Only inside tire spins or car surges off-and-on throttle.</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="street-guide-detail" class="hidden rounded-xl border border-neon-cyan/40 bg-black/60 p-3.5 text-[11px] text-zinc-200 leading-relaxed"></div>
         </section>
 
         <!-- 6. MOZA R9 FFB PANEL (FULL WIDTH) -->
@@ -904,18 +1056,26 @@
     function setTheme(theme) {
       currentTheme = theme || 'neon';
       if (currentTheme === 'blackcar') currentTheme = 'blackcat';
-      document.body.classList.remove('theme-blackcat', 'theme-midnight');
+      document.body.classList.remove('theme-blackcat', 'theme-midnight', 'theme-zero');
       if (currentTheme === 'blackcat') {
         document.body.classList.add('theme-blackcat');
       } else if (currentTheme === 'midnight') {
         document.body.classList.add('theme-midnight');
+      } else if (currentTheme === 'zero') {
+        document.body.classList.add('theme-zero');
       }
       const sel = document.getElementById('theme-select');
       if (sel && sel.value !== currentTheme) sel.value = currentTheme;
       try {
         localStorage.setItem('wonka_ac_theme', currentTheme);
       } catch (e) {}
-      const label = currentTheme === 'blackcat' ? 'BLACK CAT' : currentTheme === 'midnight' ? 'MIDNIGHT' : 'NEON';
+      const label = currentTheme === 'blackcat'
+        ? 'BLACK CAT'
+        : currentTheme === 'zero'
+        ? 'ZERO'
+        : currentTheme === 'midnight'
+        ? 'MIDNIGHT'
+        : 'NEON';
       showToast(`THEME: ${label}`);
     }
 
@@ -1991,6 +2151,8 @@
         if (tab === 'all') {
           if (panel.dataset.section === 'vdc-cars' || panel.dataset.section === 'moza') {
             panel.classList.add('hidden');
+          } else if (panel.dataset.section === 'street-guide') {
+            panel.classList.toggle('hidden', currentMode !== 'street');
           } else {
             panel.classList.remove('hidden');
           }
@@ -2010,6 +2172,7 @@
       const badgeR = document.getElementById('out-size-r-badge');
       const vdcTabBtn = document.getElementById('tab-btn-vdc-cars');
       const modeBadge = document.getElementById('sidebar-mode-badge');
+      const streetGuide = document.getElementById('panel-street-guide');
 
       if (mode === 'street') {
         btnStreet.className = 'px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-wider transition bg-neon-pink/20 text-white border border-neon-pink/60';
@@ -2019,6 +2182,7 @@
         badgeF.classList.add('hidden');
         badgeR.classList.add('hidden');
         vdcTabBtn.classList.add('hidden');
+        if (streetGuide && currentTab === 'all') streetGuide.classList.remove('hidden');
         modeBadge.textContent = 'Street Cars';
         modeBadge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-neon-pink/20 border border-neon-pink/50 text-neon-pink uppercase';
         if (currentTab === 'vdc-cars') setTab('all');
@@ -2033,6 +2197,7 @@
         badgeF.classList.remove('hidden');
         badgeR.classList.remove('hidden');
         vdcTabBtn.classList.remove('hidden');
+        if (streetGuide) streetGuide.classList.add('hidden');
         modeBadge.textContent = 'VDC 6.0 Pro';
         modeBadge.className = 'font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-neon-cyan/20 border border-neon-cyan/50 text-neon-cyan uppercase';
         setMozaProfile('pro');
@@ -2388,20 +2553,50 @@
       document.querySelectorAll('.setup-panel').forEach(p => p.classList.remove('pulse-highlight'));
       const tip = document.getElementById('diag-tip');
       const clearBtn = document.getElementById('diag-clear-btn');
+      const detail = document.getElementById('street-guide-detail');
       tip.classList.remove('hidden');
       if (clearBtn) clearBtn.classList.remove('hidden');
+
+      let shortMsg = '';
+      let longHtml = '';
+
       if (issue === 'sluggish') {
         document.getElementById('panel-dampers').classList.add('pulse-highlight');
         document.getElementById('panel-alignment').classList.add('pulse-highlight');
-        tip.textContent = 'Increase Front Rebound slightly and move Rear Toe closer to 0.0° for faster side-to-side transitions.';
+        document.getElementById('panel-suspension').classList.add('pulse-highlight');
+        shortMsg = 'Increase Front Rebound +1–2 clicks, raise Rear ARB slightly, and move Rear Toe closer to 0.0°.';
+        longHtml = `<strong class="text-neon-cyan font-mono">FIX — Sluggish Transitions:</strong><br>• <strong>1st:</strong> Increase <strong>Front Rebound</strong> by 1–2 clicks to speed up weight release.<br>• <strong>2nd:</strong> Move <strong>Rear Toe</strong> closer to <code>0.0°</code> (less toe-in drag).<br>• <strong>3rd:</strong> Stiffen <strong>Rear ARB</strong> slightly so the rear breaks loose sooner when flicking.`;
       } else if (issue === 'snap') {
         document.getElementById('panel-tyres').classList.add('pulse-highlight');
         document.getElementById('panel-dampers').classList.add('pulse-highlight');
-        tip.textContent = 'Lower Rear Tire Pressure by 2–3 psi and soften Rear Bump to prevent sudden snap-back.';
-      } else {
+        document.getElementById('panel-drivetrain').classList.add('pulse-highlight');
+        shortMsg = 'Drop Rear Tire Pressure 2–3 psi, soften Rear Bump, or lower Diff Coast lock by 10–15%.';
+        longHtml = `<strong class="text-neon-pink font-mono">FIX — Snaps / Spins on Transition:</strong><br>• <strong>1st:</strong> Lower <strong>Rear Tire Pressure</strong> by <code>2–3 psi</code> for more progressive bite.<br>• <strong>2nd:</strong> Soften <strong>Rear Bump</strong> by 1–2 clicks so the rear squats instead of rebounding violently.<br>• <strong>3rd:</strong> Lower <strong>Diff Coast Lock</strong> by 10–15% to calm off-throttle whip.`;
+      } else if (issue === 'understeer') {
         document.getElementById('panel-alignment').classList.add('pulse-highlight');
         document.getElementById('panel-tyres').classList.add('pulse-highlight');
-        tip.textContent = 'Add -0.5° more negative Front Camber or drop Front Tire Pressure by 2 psi for sharper mid-drift bite.';
+        shortMsg = 'Add -0.5° more negative Front Camber and drop Front Tire Pressure by 2 psi.';
+        longHtml = `<strong class="text-neon-cyan font-mono">FIX — Front Washes Out / Pushes:</strong><br>• <strong>1st:</strong> Add <code>-0.5°</code> more negative <strong>Front Camber</strong> for stronger lock-to-lock front grip.<br>• <strong>2nd:</strong> Drop <strong>Front Tire Pressure</strong> by <code>2 psi</code> to widen the front contact patch.<br>• <strong>3rd:</strong> Soften <strong>Front Bump</strong> slightly to let weight load the nose on turn-in.`;
+      } else if (issue === 'bog') {
+        document.getElementById('panel-tyres').classList.add('pulse-highlight');
+        document.getElementById('panel-drivetrain').classList.add('pulse-highlight');
+        shortMsg = 'Raise Rear Tire Pressure +3–5 psi (up to 45 psi on low-HP cars) or switch to a shorter Final Drive.';
+        longHtml = `<strong class="text-neon-gold font-mono">FIX — Bogs / Straightens Mid-Drift:</strong><br>• <strong>1st:</strong> Raise <strong>Rear Tire Pressure</strong> by <code>+3–5 psi</code> (up to 45 psi on &lt;300 HP cars) to reduce grip.<br>• <strong>2nd:</strong> Shorten the <strong>Final Drive</strong> gear slightly to keep RPMs in the powerband.<br>• <strong>3rd:</strong> Try a narrower rear tire or <strong>Street 90s</strong> compound.`;
+      } else if (issue === 'hop') {
+        document.getElementById('panel-dampers').classList.add('pulse-highlight');
+        document.getElementById('panel-suspension').classList.add('pulse-highlight');
+        shortMsg = 'Soften Fast Bump front & rear by 10–20% and raise Rear Ride Height +5 mm.';
+        longHtml = `<strong class="text-neon-pink font-mono">FIX — Bounces / Hops on Curbs:</strong><br>• <strong>1st:</strong> Soften <strong>Fast Bump</strong> (Front &amp; Rear) by 2–3 clicks so the suspension absorbs bumps instead of skipping.<br>• <strong>2nd:</strong> Raise <strong>Rear Ride Height</strong> by <code>+5 mm</code> to stay off the bumpstops.<br>• <strong>3rd:</strong> Drop <strong>Rear ARB</strong> slightly to keep both rear tires planted on uneven roads.`;
+      } else if (issue === 'onewheel') {
+        document.getElementById('panel-drivetrain').classList.add('pulse-highlight');
+        shortMsg = 'Raise Diff Power Lock to 100% and set Preload to 40–60 Nm to smooth throttle transitions.';
+        longHtml = `<strong class="text-neon-cyan font-mono">FIX — One-Wheel Peel / Unsteady Throttle:</strong><br>• <strong>1st:</strong> Increase <strong>Diff Power Lock</strong> to <code>100%</code> so both rear wheels spin together under throttle.<br>• <strong>2nd:</strong> Set <strong>Diff Preload</strong> between <code>40–60 Nm</code> to remove the dead-zone jerk when getting on/off the gas.`;
+      }
+
+      tip.textContent = shortMsg;
+      if (detail) {
+        detail.innerHTML = longHtml;
+        detail.classList.remove('hidden');
       }
     }
 
@@ -2409,9 +2604,14 @@
       document.querySelectorAll('.setup-panel').forEach(p => p.classList.remove('pulse-highlight'));
       const tip = document.getElementById('diag-tip');
       const clearBtn = document.getElementById('diag-clear-btn');
+      const detail = document.getElementById('street-guide-detail');
       if (tip) {
         tip.classList.add('hidden');
         tip.textContent = '';
+      }
+      if (detail) {
+        detail.classList.add('hidden');
+        detail.innerHTML = '';
       }
       if (clearBtn) clearBtn.classList.add('hidden');
     }
